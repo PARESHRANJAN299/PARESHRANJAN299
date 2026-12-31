@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Data lake vs data lakehouse: what changed</title>
+  <desc id="d">Both use Spark or Databricks for compute, Parquet files and Amazon S3 object storage. The data lake has no transactional table layer and suffers from partial writes, missing schema checks and write conflicts. The data lakehouse adds Delta Lake as a transactional table layer, giving ACID commits, schema enforcement and time travel.</desc>
+  <defs>
+    <style>
+      .bg{fill:#0d1117} .panel{fill:#11161d;stroke:#30363d} .node{fill:#161b22;stroke:#30363d;stroke-width:1.2}
+      .gap{fill:none;stroke:#6e7681;stroke-width:1.2;stroke-dasharray:5 5} .delta{fill:#0f1f14;stroke:#3fb950;stroke-width:1.4}
+      .head{font:700 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8b949e;letter-spacing:2.5px}
+      .zlab{font:700 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:2.5px}
+      .title{font:700 14px "Segoe UI",Helvetica,Arial,sans-serif;fill:#e6edf3}
+      .sub{font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8b949e}
+      .cap{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#7d8590}
+      .bad{fill:#1c1214;stroke:#f85149} .good{fill:#0f1f14;stroke:#3fb950}
+      .chipb{font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#ff7b72}
+      .chipg{font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#56d364}
+      .flow{fill:none;stroke:#2a313a;stroke-width:1.4}
+      .run{fill:none;stroke:#58a6ff;stroke-width:1.4;stroke-dasharray:3 7;animation:dash 1.4s linear infinite}
+      .runw{fill:none;stroke:#d29922;stroke-width:1.4;stroke-dasharray:3 7;animation:dash 1.4s linear infinite}
+      .pk{animation:fall 3.6s linear infinite} .pk2{animation:fall 3.6s linear infinite;animation-delay:1.8s}
+      .flash{opacity:0;animation:flash 3.6s ease-in-out infinite} .flash2{opacity:0;animation:flash 3.6s ease-in-out infinite;animation-delay:1.8s}
+      .c1{animation:blink 2.4s ease-in-out infinite} .c2{animation:blink 2.4s ease-in-out infinite;animation-delay:.8s} .c3{animation:blink 2.4s ease-in-out infinite;animation-delay:1.6s}
+      .pulse{animation:blink 1.8s ease-in-out infinite}
+      @keyframes dash{to{stroke-dashoffset:-20}}
+      @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+      @keyframes fall{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(222px);opacity:0}}
+      @keyframes flash{0%,22%{opacity:0}34%{opacity:.55}48%,100%{opacity:0}}
+      @media (prefers-reduced-motion:reduce){.run,.runw,.pk,.pk2,.flash,.flash2,.c1,.c2,.c3,.pulse{animation:none}.flash,.flash2{opacity:0}.pk,.pk2{opacity:0}}
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="500" rx="18"/>
+  <text class="head" x="25" y="34">DATA LAKE  →  DATA LAKEHOUSE  ·  WHAT CHANGED</text>
+  <circle class="pulse" cx="935" cy="30" r="4" fill="#3fb950"/>
+  <text class="cap" x="924" y="34" text-anchor="end">same storage, new table layer</text>
+
+  <rect class="panel" x="15" y="56" width="450" height="410" rx="14"/>
+  <text class="zlab" x="35" y="84" style="fill:#8b949e">DATA LAKE</text>
+  <rect class="panel" x="495" y="56" width="450" height="410" rx="14"/>
+  <text class="zlab" x="515" y="84" style="fill:#58a6ff">DATA LAKEHOUSE</text>
+  <text x="480" y="264" text-anchor="middle" style="font:700 18px ui-monospace,Menlo,Consolas,monospace;fill:#3fb950" class="pulse">▸</text>
+
+  <path class="flow" d="M240 156V186M240 238V268M240 320V350"/>
+  <path class="runw" d="M240 156V186M240 238V268M240 320V350"/>
+  <path class="flow" d="M720 156V186M720 238V268M720 320V350"/>
+  <path class="run" d="M720 156V186M720 238V268M720 320V350"/>
+
+  <rect class="node" x="45" y="104" width="390" height="52" rx="10"/>
+  <text class="title" x="240" y="126" text-anchor="middle">Spark / Databricks</text><text class="sub" x="240" y="144" text-anchor="middle">Compute engine</text>
+  <rect class="gap" x="45" y="186" width="390" height="52" rx="10"/>
+  <text class="title" x="240" y="217" text-anchor="middle" style="fill:#c9d1d9;font-weight:400">No transactional table layer</text>
+  <rect class="node" x="45" y="268" width="390" height="52" rx="10"/>
+  <text class="title" x="240" y="290" text-anchor="middle">Parquet</text><text class="sub" x="240" y="308" text-anchor="middle">File format</text>
+  <rect class="node" x="45" y="350" width="390" height="52" rx="10"/>
+  <text class="title" x="240" y="372" text-anchor="middle">Amazon S3</text><text class="sub" x="240" y="390" text-anchor="middle">Object storage</text>
+
+  <rect class="node" x="525" y="104" width="390" height="52" rx="10"/>
+  <text class="title" x="720" y="126" text-anchor="middle">Spark / Databricks</text><text class="sub" x="720" y="144" text-anchor="middle">Same compute engine</text>
+  <rect class="delta" x="525" y="186" width="390" height="52" rx="10"/>
+  <rect class="flash" x="525" y="186" width="390" height="52" rx="10" fill="#3fb950"/><rect class="flash2" x="525" y="186" width="390" height="52" rx="10" fill="#3fb950"/>
+  <text class="title" x="720" y="208" text-anchor="middle">Delta Lake</text><text class="sub" x="720" y="226" text-anchor="middle" style="fill:#56d364">New transactional table layer</text>
+  <rect class="node" x="525" y="268" width="390" height="52" rx="10"/>
+  <text class="title" x="720" y="290" text-anchor="middle">Parquet</text><text class="sub" x="720" y="308" text-anchor="middle">Same file format</text>
+  <rect class="node" x="525" y="350" width="390" height="52" rx="10"/>
+  <text class="title" x="720" y="372" text-anchor="middle">Amazon S3</text><text class="sub" x="720" y="390" text-anchor="middle">Same object storage</text>
+
+  <circle class="pk" cx="240" cy="154" r="5" fill="#d29922"/><circle class="pk2" cx="240" cy="154" r="5" fill="#d29922"/>
+  <circle class="pk" cx="720" cy="154" r="5" fill="#58a6ff"/><circle class="pk2" cx="720" cy="154" r="5" fill="#58a6ff"/>
+
+  <g class="c1"><rect class="bad" x="45" y="424" width="124" height="26" rx="13"/><text class="chipb" x="107" y="441" text-anchor="middle">partial writes</text></g>
+  <g class="c2"><rect class="bad" x="178" y="424" width="124" height="26" rx="13"/><text class="chipb" x="240" y="441" text-anchor="middle">no schema check</text></g>
+  <g class="c3"><rect class="bad" x="311" y="424" width="124" height="26" rx="13"/><text class="chipb" x="373" y="441" text-anchor="middle">write conflicts</text></g>
+  <g class="c1"><rect class="good" x="525" y="424" width="124" height="26" rx="13"/><text class="chipg" x="587" y="441" text-anchor="middle">✓ ACID commits</text></g>
+  <g class="c2"><rect class="good" x="658" y="424" width="124" height="26" rx="13"/><text class="chipg" x="720" y="441" text-anchor="middle">✓ schema enforced</text></g>
+  <g class="c3"><rect class="good" x="791" y="424" width="124" height="26" rx="13"/><text class="chipg" x="853" y="441" text-anchor="middle">✓ time travel</text></g>
+
+  <text class="cap" x="480" y="488" text-anchor="middle">lake = cheap files  ·  lakehouse = the same files plus a transaction log on top</text>
+</svg>

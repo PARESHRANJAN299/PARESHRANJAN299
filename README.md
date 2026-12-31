@@ -12,6 +12,14 @@
     <img src="https://hits.sh/github.com/PARESHRANJAN299.svg?style=for-the-badge&color=1a1a2e&labelColor=1a1a2e&label=PROFILE%20VIEWS" alt="Profile views" />
 </div>
 
+## Architecture of the Day
+
+<div align="center">
+    <img src="./assets/lake-vs-lakehouse.svg" alt="Animated comparison of a data lake and a data lakehouse: the same Spark or Databricks compute, Parquet files and Amazon S3 storage, with Delta Lake added as a transactional table layer that gives ACID commits, schema enforcement and time travel" width="100%"/>
+    <br/>
+    <sub>A data lake keeps cheap files in S3. A lakehouse keeps the same files and adds a transaction log (Delta Lake) on top. More notes: <a href="https://github.com/PARESHRANJAN299/Data-Engineering-Fundamentals-and-AI-Engineering">Data Engineering Fundamentals and AI Engineering</a></sub>
+</div>
+
 ## About
 
 <table width="100%">
